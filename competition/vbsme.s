@@ -15,7 +15,8 @@
 # OPTIMIZATIONS IMPLEMENTED (Luke - Software):
 #   1. Early exit after each window row (if running sum >= $t7, jump to notBetter).
 #   2. Window pixels hoisted into registers once per vbsme call (Rows 0-2 in regs, Row 3 cached).
-#   3. Zero 'mul' in pixel loop: uses row stride (j * 4 read dynamically from asize) + byte offsets.
+#   3. No 'mul' anywhere: row offset = r << 7 (32 cols * 4 bytes). Change to r << 8 for the
+#      64x64 competition frame (64 cols * 4 bytes = 256). Lets 'mul' be removed from the ALU.
 #   4. Full 4x4 loop unrolling (eliminates all inner loop counters and branch overhead).
 #   5. Load scheduling: all 4 frame pixels of a row are loaded back-to-back before subtraction.
 #   6. Preserves $t7 (best SAD), $v0/$v1 (best row/col), $sp = 32764 at exit, and 'exit: j exit'.
@@ -222,7 +223,7 @@ doneAll:    lw      $ra, 16($sp)            # restore main's return address
 # compute sum across $t0-$t3 cleanly after loading all 4 pixels!
 # Even better: load all 4 pixels into $t0, $t1, $t2, $t3, compute |diff| in-place in $t0..$t3,
 # and sum them into $t0! That requires ZERO extra registers!
-checkPos:   mul     $t4, $s4, $s1           # r * row_stride (bytes) — ONLY mul in checkPos!
+checkPos:   sll     $t4, $s4, 7             # r * row_stride: 32 cols*4 = 128 = 2^7  (USE 8 FOR 64x64 COMPETITION)
             sll     $t0, $s5, 2             # c * 4 (bytes)
             add     $t4, $t4, $t0           # byte offset of (r, c)
             add     $t4, $t4, $a1           # $t4 = &frame[r][c]
