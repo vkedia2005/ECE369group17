@@ -1,0 +1,42 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/ALU32Bit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ALU32Bit
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/Adder32Bit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Adder32Bit
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/Controller.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Controller
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/DataMemory.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module DataMemory
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/EX_MEM_Reg.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module EX_MEM_Reg
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/ForwardingUnit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ForwardingUnit
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/HazardDetectionUnit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module HazardDetectionUnit
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/ID_EX_Reg.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ID_EX_Reg
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/IF_ID_Register.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module IF_ID_Register
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/InstructionMemory.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module InstructionMemory
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/JumpTarget.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module JumpTarget
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/MEM_WB_Reg.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module MEM_WB_Reg
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/Mux32Bit2To1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Mux32Bit2To1
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/Mux32Bit3To1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Mux32Bit3To1
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/Mux5Bit3To1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Mux5Bit3To1
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/PCAdder.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module PCAdder
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/ProgramCounter.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ProgramCounter
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/RegisterFile.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module RegisterFile
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/SignExtension.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module SignExtension
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/Top_Datapath.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Top_Datapath
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/vkedia05/Documents/369/ECE369group17/competition/Top_Datapath_tb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Top_Datapath_tb

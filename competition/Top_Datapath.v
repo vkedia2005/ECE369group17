@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 
 module Top_Datapath #(
-    parameter ENABLE_FORWARDING = 1     // Lab 8: 0 = original stall-only design (for with/without comparison)
+    parameter ENABLE_FORWARDING = 1    // Lab 8: 0 = original stall-only design (for with/without comparison)
 )(
     input         Clk,
     input         Rst,

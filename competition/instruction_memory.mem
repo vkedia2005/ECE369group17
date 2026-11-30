@@ -8,87 +8,205 @@ afbf0000	// sw $ra, 0($sp)
 8fbf0000	// lw $ra, 0($sp)
 23bd0004	// addi $sp, $sp, 4
 08000009	// exit: j exit
-20020000	// vbsme: addi $v0, $zero, 0
+23bdffec	// vbsme: addi $sp, $sp, -20
+afbf0010	// sw $ra, 16($sp)
+20020000	// addi $v0, $zero, 0
 20030000	// addi $v1, $zero, 0
-03e0b820	// add $s7, $ra, $zero
-8c900000	// lw $s0, 0($a0)
+8c880000	// lw $t0, 0($a0)
 8c910004	// lw $s1, 4($a0)
-8c920008	// lw $s2, 8($a0)
-8c93000c	// lw $s3, 12($a0)
-02127022	// sub $t6, $s0, $s2
-02338022	// sub $s0, $s1, $s3
-200d0000	// addi $t5, $zero, 0
-20160000	// addi $s6, $zero, 0
+8c890008	// lw $t1, 8($a0)
+8c8a000c	// lw $t2, 12($a0)
+01095822	// sub $t3, $t0, $t1
+022a6022	// sub $t4, $s1, $t2
+00118880	// sll $s1, $s1, 2
+000b6c00	// sll $t5, $t3, 16
+000cb400	// sll $s6, $t4, 16
 200fffff	// addi $t7, $zero, -1
 000f7842	// srl $t7, $t7, 1
-01cd582a	// layer: slt $t3, $t6, $t5
-15600026	// bne $t3, $zero, doneAll
-0216582a	// slt $t3, $s0, $s6
-15600024	// bne $t3, $zero, doneAll
-01a0a020	// add $s4, $t5, $zero
-02c0a820	// add $s5, $s6, $zero
-0c000040	// goRight: jal checkPos
+8cc40000	// lw $a0, 0($a2)
+8cc70004	// lw $a3, 4($a2)
+8cd80008	// lw $t8, 8($a2)
+8cd9000c	// lw $t9, 12($a2)
+8cd00010	// lw $s0, 16($a2)
+8cd20014	// lw $s2, 20($a2)
+8cd30018	// lw $s3, 24($a2)
+8cd7001c	// lw $s7, 28($a2)
+8cce0020	// lw $t6, 32($a2)
+8cdc0024	// lw $gp, 36($a2)
+8cde0028	// lw $fp, 40($a2)
+8cc80030	// lw $t0, 48($a2)
+8cc90034	// lw $t1, 52($a2)
+8cca0038	// lw $t2, 56($a2)
+8ccb003c	// lw $t3, 60($a2)
+afa80000	// sw $t0, 0($sp)
+afa90004	// sw $t1, 4($sp)
+afaa0008	// sw $t2, 8($sp)
+afab000c	// sw $t3, 12($sp)
+8cc6002c	// lw $a2, 44($a2)
+31a8ffff	// layer: andi $t0, $t5, 0xFFFF
+000d4c02	// srl $t1, $t5, 16
+0128582a	// slt $t3, $t1, $t0
+15600035	// bne $t3, $zero, doneAll
+32caffff	// andi $t2, $s6, 0xFFFF
+00166402	// srl $t4, $s6, 16
+018a582a	// slt $t3, $t4, $t2
+15600031	// bne $t3, $zero, doneAll
+0100a020	// add $s4, $t0, $zero
+0140a820	// add $s5, $t2, $zero
+0c000069	// goRight: jal checkPos
 22b50001	// addi $s5, $s5, 1
-0215582a	// slt $t3, $s0, $s5
-1160fffc	// beq $t3, $zero, goRight
-0200a820	// add $s5, $s0, $zero
-21b40001	// addi $s4, $t5, 1
-01d4582a	// goDown: slt $t3, $t6, $s4
+00166402	// srl $t4, $s6, 16
+0195582a	// slt $t3, $t4, $s5
+1160fffb	// beq $t3, $zero, goRight
+0180a820	// add $s5, $t4, $zero
+31a8ffff	// andi $t0, $t5, 0xFFFF
+21140001	// addi $s4, $t0, 1
+000d4c02	// goDown: srl $t1, $t5, 16
+0134582a	// slt $t3, $t1, $s4
 15600003	// bne $t3, $zero, doneDown
-0c000040	// jal checkPos
+0c000069	// jal checkPos
 22940001	// addi $s4, $s4, 1
-08000023	// j goDown
-01ae582a	// doneDown: slt $t3, $t5, $t6
-11600007	// beq $t3, $zero, doneLeft
-01c0a020	// add $s4, $t6, $zero
-2215ffff	// addi $s5, $s0, -1
-02b6582a	// goLeft: slt $t3, $s5, $s6
+0800003f	// j goDown
+31a8ffff	// doneDown: andi $t0, $t5, 0xFFFF
+000d4c02	// srl $t1, $t5, 16
+0109582a	// slt $t3, $t0, $t1
+11600009	// beq $t3, $zero, doneLeft
+0120a020	// add $s4, $t1, $zero
+00166402	// srl $t4, $s6, 16
+2195ffff	// addi $s5, $t4, -1
+32caffff	// goLeft: andi $t2, $s6, 0xFFFF
+02aa582a	// slt $t3, $s5, $t2
 15600003	// bne $t3, $zero, doneLeft
-0c000040	// jal checkPos
+0c000069	// jal checkPos
 22b5ffff	// addi $s5, $s5, -1
-0800002c	// j goLeft
-02d0582a	// doneLeft: slt $t3, $s6, $s0
-11600007	// beq $t3, $zero, shrink
-02c0a820	// add $s5, $s6, $zero
-21d4ffff	// addi $s4, $t6, -1
-01b4582a	// goUp: slt $t3, $t5, $s4
+0800004c	// j goLeft
+32caffff	// doneLeft: andi $t2, $s6, 0xFFFF
+00166402	// srl $t4, $s6, 16
+014c582a	// slt $t3, $t2, $t4
+11600009	// beq $t3, $zero, shrink
+0140a820	// add $s5, $t2, $zero
+000d4c02	// srl $t1, $t5, 16
+2134ffff	// addi $s4, $t1, -1
+31a8ffff	// goUp: andi $t0, $t5, 0xFFFF
+0114582a	// slt $t3, $t0, $s4
 11600003	// beq $t3, $zero, shrink
-0c000040	// jal checkPos
+0c000069	// jal checkPos
 2294ffff	// addi $s4, $s4, -1
-08000035	// j goUp
+08000059	// j goUp
 21ad0001	// shrink: addi $t5, $t5, 1
-21ceffff	// addi $t6, $t6, -1
+2008ffff	// addi $t0, $zero, -1
+00084400	// sll $t0, $t0, 16
+01a86820	// add $t5, $t5, $t0
 22d60001	// addi $s6, $s6, 1
-2210ffff	// addi $s0, $s0, -1
-08000017	// j layer
-02e00008	// doneAll: jr $s7
-20080000	// checkPos: addi $t0, $zero, 0
-20090000	// addi $t1, $zero, 0
-200a0000	// sadRow: addi $t2, $zero, 0
-02895820	// sadCol: add $t3, $s4, $t1
-71715802	// mul $t3, $t3, $s1
-02aa6020	// add $t4, $s5, $t2
-016c5820	// add $t3, $t3, $t4
-000b5880	// sll $t3, $t3, 2
-01655820	// add $t3, $t3, $a1
-8d6b0000	// lw $t3, 0($t3)
-71336002	// mul $t4, $t1, $s3
-018a6020	// add $t4, $t4, $t2
-000c6080	// sll $t4, $t4, 2
-01866020	// add $t4, $t4, $a2
-8d8c0000	// lw $t4, 0($t4)
-016c5822	// sub $t3, $t3, $t4
-05610001	// bgez $t3, sadPos
+02c8b020	// add $s6, $s6, $t0
+0800002d	// j layer
+8fbf0010	// doneAll: lw $ra, 16($sp)
+23bd0014	// addi $sp, $sp, 20
+03e00008	// jr $ra
+72916002	// checkPos: mul $t4, $s4, $s1
+00154080	// sll $t0, $s5, 2
+01886020	// add $t4, $t4, $t0
+01856020	// add $t4, $t4, $a1
+8d880000	// lw $t0, 0($t4)
+8d890004	// lw $t1, 4($t4)
+8d8a0008	// lw $t2, 8($t4)
+8d8b000c	// lw $t3, 12($t4)
+01044022	// sub $t0, $t0, $a0
+01274822	// sub $t1, $t1, $a3
+01585022	// sub $t2, $t2, $t8
+01795822	// sub $t3, $t3, $t9
+05010001	// bgez $t0, r0_n1
+00084022	// sub $t0, $zero, $t0
+05210001	// r0_n1: bgez $t1, r0_n2
+00094822	// sub $t1, $zero, $t1
+05410001	// r0_n2: bgez $t2, r0_n3
+000a5022	// sub $t2, $zero, $t2
+05610001	// r0_n3: bgez $t3, r0_n4
 000b5822	// sub $t3, $zero, $t3
-010b4020	// sadPos: add $t0, $t0, $t3
-214a0001	// addi $t2, $t2, 1
-0153582a	// slt $t3, $t2, $s3
-1560ffed	// bne $t3, $zero, sadCol
-21290001	// addi $t1, $t1, 1
-0132582a	// slt $t3, $t1, $s2
-1560ffe9	// bne $t3, $zero, sadRow
-010f582a	// slt $t3, $t0, $t7
-11600003	// beq $t3, $zero, notBetter
+01094020	// r0_n4: add $t0, $t0, $t1
+014b5020	// add $t2, $t2, $t3
+010a4020	// add $t0, $t0, $t2
+010f482a	// slt $t1, $t0, $t7
+11200052	// beq $t1, $zero, notBetter
+01916020	// add $t4, $t4, $s1
+afa8fffc	// sw $t0, -4($sp)
+8d880000	// lw $t0, 0($t4)
+8d890004	// lw $t1, 4($t4)
+8d8a0008	// lw $t2, 8($t4)
+8d8b000c	// lw $t3, 12($t4)
+01104022	// sub $t0, $t0, $s0
+01324822	// sub $t1, $t1, $s2
+01535022	// sub $t2, $t2, $s3
+01775822	// sub $t3, $t3, $s7
+05010001	// bgez $t0, r1_n1
+00084022	// sub $t0, $zero, $t0
+05210001	// r1_n1: bgez $t1, r1_n2
+00094822	// sub $t1, $zero, $t1
+05410001	// r1_n2: bgez $t2, r1_n3
+000a5022	// sub $t2, $zero, $t2
+05610001	// r1_n3: bgez $t3, r1_n4
+000b5822	// sub $t3, $zero, $t3
+01094020	// r1_n4: add $t0, $t0, $t1
+014b5020	// add $t2, $t2, $t3
+8fa9fffc	// lw $t1, -4($sp)
+010a4020	// add $t0, $t0, $t2
+01094020	// add $t0, $t0, $t1
+010f482a	// slt $t1, $t0, $t7
+11200039	// beq $t1, $zero, notBetter
+01916020	// add $t4, $t4, $s1
+afa8fffc	// sw $t0, -4($sp)
+8d880000	// lw $t0, 0($t4)
+8d890004	// lw $t1, 4($t4)
+8d8a0008	// lw $t2, 8($t4)
+8d8b000c	// lw $t3, 12($t4)
+010e4022	// sub $t0, $t0, $t6
+013c4822	// sub $t1, $t1, $gp
+015e5022	// sub $t2, $t2, $fp
+01665822	// sub $t3, $t3, $a2
+05010001	// bgez $t0, r2_n1
+00084022	// sub $t0, $zero, $t0
+05210001	// r2_n1: bgez $t1, r2_n2
+00094822	// sub $t1, $zero, $t1
+05410001	// r2_n2: bgez $t2, r2_n3
+000a5022	// sub $t2, $zero, $t2
+05610001	// r2_n3: bgez $t3, r2_n4
+000b5822	// sub $t3, $zero, $t3
+01094020	// r2_n4: add $t0, $t0, $t1
+014b5020	// add $t2, $t2, $t3
+8fa9fffc	// lw $t1, -4($sp)
+010a4020	// add $t0, $t0, $t2
+01094020	// add $t0, $t0, $t1
+010f482a	// slt $t1, $t0, $t7
+11200020	// beq $t1, $zero, notBetter
+01916020	// add $t4, $t4, $s1
+afa8fffc	// sw $t0, -4($sp)
+8d880000	// lw $t0, 0($t4)
+8d890004	// lw $t1, 4($t4)
+8d8a0008	// lw $t2, 8($t4)
+8d8b000c	// lw $t3, 12($t4)
+8fac0000	// lw $t4, 0($sp)
+010c4022	// sub $t0, $t0, $t4
+05010001	// bgez $t0, r3_p0
+00084022	// sub $t0, $zero, $t0
+8fac0004	// r3_p0: lw $t4, 4($sp)
+012c4822	// sub $t1, $t1, $t4
+05210001	// bgez $t1, r3_p1
+00094822	// sub $t1, $zero, $t1
+8fac0008	// r3_p1: lw $t4, 8($sp)
+014c5022	// sub $t2, $t2, $t4
+05410001	// bgez $t2, r3_p2
+000a5022	// sub $t2, $zero, $t2
+8fac000c	// r3_p2: lw $t4, 12($sp)
+016c5822	// sub $t3, $t3, $t4
+05610001	// bgez $t3, r3_p3
+000b5822	// sub $t3, $zero, $t3
+01094020	// r3_p3: add $t0, $t0, $t1
+014b5020	// add $t2, $t2, $t3
+8fa9fffc	// lw $t1, -4($sp)
+010a4020	// add $t0, $t0, $t2
+01094020	// add $t0, $t0, $t1
+010f482a	// slt $t1, $t0, $t7
+11200003	// beq $t1, $zero, notBetter
 01007820	// add $t7, $t0, $zero
 02801020	// add $v0, $s4, $zero
 02a01820	// add $v1, $s5, $zero

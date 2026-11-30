@@ -1,0 +1,603 @@
+
+*** Running vivado
+    with args -log Top_Datapath.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source Top_Datapath.tcl
+
+
+****** Vivado v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 04:59:54 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source Top_Datapath.tcl -notrace
+create_project: Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 1320.289 ; gain = 0.023 ; free physical = 2041 ; free virtual = 29779
+Command: synth_design -top Top_Datapath -part xc7a100tcsg324-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 8901
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [/home/vkedia05/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 1943.473 ; gain = 372.770 ; free physical = 1405 ; free virtual = 29133
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1370.603; parent = 1165.704; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 2911.082; parent = 1943.477; children = 967.605
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'Top_Datapath' [/home/vkedia05/Documents/369/ECE369group17/competition/Top_Datapath.v:3]
+INFO: [Synth 8-6157] synthesizing module 'ProgramCounter' [/home/vkedia05/Documents/369/ECE369group17/competition/ProgramCounter.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'ProgramCounter' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/ProgramCounter.v:3]
+INFO: [Synth 8-6157] synthesizing module 'PCAdder' [/home/vkedia05/Documents/369/ECE369group17/competition/PCAdder.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'PCAdder' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/PCAdder.v:3]
+INFO: [Synth 8-6157] synthesizing module 'InstructionMemory' [/home/vkedia05/Documents/369/ECE369group17/competition/InstructionMemory.v:3]
+INFO: [Synth 8-3876] $readmem data file 'instruction_memory.mem' is read successfully [/home/vkedia05/Documents/369/ECE369group17/competition/InstructionMemory.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'InstructionMemory' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/InstructionMemory.v:3]
+INFO: [Synth 8-6157] synthesizing module 'IF_ID_Register' [/home/vkedia05/Documents/369/ECE369group17/competition/IF_ID_Register.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'IF_ID_Register' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/IF_ID_Register.v:3]
+INFO: [Synth 8-6157] synthesizing module 'Controller' [/home/vkedia05/Documents/369/ECE369group17/competition/Controller.v:32]
+INFO: [Synth 8-6155] done synthesizing module 'Controller' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/Controller.v:32]
+INFO: [Synth 8-6157] synthesizing module 'HazardDetectionUnit' [/home/vkedia05/Documents/369/ECE369group17/competition/HazardDetectionUnit.v:27]
+	Parameter ENABLE_WB_STALL bound to: 0 - type: integer 
+	Parameter ENABLE_FORWARDING bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'HazardDetectionUnit' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/HazardDetectionUnit.v:27]
+INFO: [Synth 8-6157] synthesizing module 'RegisterFile' [/home/vkedia05/Documents/369/ECE369group17/competition/RegisterFile.v:51]
+INFO: [Synth 8-6155] done synthesizing module 'RegisterFile' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/RegisterFile.v:51]
+INFO: [Synth 8-6157] synthesizing module 'SignExtension' [/home/vkedia05/Documents/369/ECE369group17/competition/SignExtension.v:8]
+INFO: [Synth 8-6155] done synthesizing module 'SignExtension' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/SignExtension.v:8]
+INFO: [Synth 8-6157] synthesizing module 'JumpTarget' [/home/vkedia05/Documents/369/ECE369group17/competition/JumpTarget.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'JumpTarget' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/JumpTarget.v:3]
+INFO: [Synth 8-6157] synthesizing module 'Adder32Bit' [/home/vkedia05/Documents/369/ECE369group17/competition/Adder32Bit.v:12]
+INFO: [Synth 8-6155] done synthesizing module 'Adder32Bit' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/Adder32Bit.v:12]
+INFO: [Synth 8-6157] synthesizing module 'ID_EX_Reg' [/home/vkedia05/Documents/369/ECE369group17/competition/ID_EX_Reg.v:12]
+INFO: [Synth 8-6155] done synthesizing module 'ID_EX_Reg' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/ID_EX_Reg.v:12]
+INFO: [Synth 8-6157] synthesizing module 'ForwardingUnit' [/home/vkedia05/Documents/369/ECE369group17/competition/ForwardingUnit.v:31]
+	Parameter ENABLE_FORWARDING bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'ForwardingUnit' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/ForwardingUnit.v:31]
+INFO: [Synth 8-6157] synthesizing module 'Mux32Bit3To1' [/home/vkedia05/Documents/369/ECE369group17/competition/Mux32Bit3To1.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'Mux32Bit3To1' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/Mux32Bit3To1.v:3]
+INFO: [Synth 8-6157] synthesizing module 'Mux32Bit2To1' [/home/vkedia05/Documents/369/ECE369group17/competition/Mux32Bit2To1.v:10]
+INFO: [Synth 8-6155] done synthesizing module 'Mux32Bit2To1' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/Mux32Bit2To1.v:10]
+INFO: [Synth 8-6157] synthesizing module 'ALU32Bit' [/home/vkedia05/Documents/369/ECE369group17/competition/ALU32Bit.v:28]
+INFO: [Synth 8-6155] done synthesizing module 'ALU32Bit' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/ALU32Bit.v:28]
+INFO: [Synth 8-6157] synthesizing module 'Mux5Bit3To1' [/home/vkedia05/Documents/369/ECE369group17/competition/Mux5Bit3To1.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'Mux5Bit3To1' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/Mux5Bit3To1.v:13]
+INFO: [Synth 8-6157] synthesizing module 'EX_MEM_Reg' [/home/vkedia05/Documents/369/ECE369group17/competition/EX_MEM_Reg.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'EX_MEM_Reg' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/EX_MEM_Reg.v:3]
+INFO: [Synth 8-6157] synthesizing module 'DataMemory' [/home/vkedia05/Documents/369/ECE369group17/competition/DataMemory.v:25]
+INFO: [Synth 8-3876] $readmem data file 'data_memory.mem' is read successfully [/home/vkedia05/Documents/369/ECE369group17/competition/DataMemory.v:49]
+INFO: [Synth 8-6155] done synthesizing module 'DataMemory' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/DataMemory.v:25]
+INFO: [Synth 8-6157] synthesizing module 'MEM_WB_Reg' [/home/vkedia05/Documents/369/ECE369group17/competition/MEM_WB_Reg.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'MEM_WB_Reg' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/MEM_WB_Reg.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'Top_Datapath' (0#1) [/home/vkedia05/Documents/369/ECE369group17/competition/Top_Datapath.v:3]
+WARNING: [Synth 8-7129] Port Address[31] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[30] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[29] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[28] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[27] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[26] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[25] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[24] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[23] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[22] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[21] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[20] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[19] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[18] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[17] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[16] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[15] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[27] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[26] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[25] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[24] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[23] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[22] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[21] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[20] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[19] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[18] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[17] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[16] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[15] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[14] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[13] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[12] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[11] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[10] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[9] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[8] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[7] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[6] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[5] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[4] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[3] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[2] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[1] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port PCPlus4[0] in module JumpTarget is either unconnected or has no load
+WARNING: [Synth 8-7129] Port WB_RegWrite in module HazardDetectionUnit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port WB_WriteReg[4] in module HazardDetectionUnit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port WB_WriteReg[3] in module HazardDetectionUnit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port WB_WriteReg[2] in module HazardDetectionUnit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port WB_WriteReg[1] in module HazardDetectionUnit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port WB_WriteReg[0] in module HazardDetectionUnit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[31] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[30] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[29] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[28] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[27] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[26] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[25] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[24] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[23] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[22] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[21] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[20] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[19] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[18] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[17] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[16] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[15] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[14] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[13] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[12] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[1] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[0] in module InstructionMemory is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2026.441 ; gain = 455.738 ; free physical = 1335 ; free virtual = 29113
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1482.731; parent = 1277.833; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 2994.051; parent = 2026.445; children = 967.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2041.285 ; gain = 470.582 ; free physical = 1322 ; free virtual = 29103
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1482.731; parent = 1277.833; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3008.895; parent = 2041.289; children = 967.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2041.285 ; gain = 470.582 ; free physical = 1322 ; free virtual = 29103
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1482.731; parent = 1277.833; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3008.895; parent = 2041.289; children = 967.605
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.04 . Memory (MB): peak = 2041.285 ; gain = 0.000 ; free physical = 1333 ; free virtual = 29114
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc]
+WARNING: [Vivado 12-584] No ports matched 'en_out[0]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:11]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:11]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'en_out[0]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:12]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:12]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'en_out[1]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:13]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:13]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'en_out[1]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:14]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:14]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'en_out[2]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:15]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:15]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'en_out[2]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:16]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:16]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'en_out[3]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:17]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:17]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'en_out[3]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:18]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:18]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'en_out[4]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:19]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:19]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'en_out[4]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:20]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:20]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'en_out[5]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:21]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:21]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'en_out[5]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:22]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:22]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'en_out[6]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:23]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:23]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'en_out[6]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:24]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:24]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'en_out[7]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:25]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:25]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'en_out[7]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:26]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:26]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'out7[6]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:29]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:29]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'out7[6]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:30]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:30]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'out7[5]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:31]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:31]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'out7[5]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:32]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:32]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'out7[4]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:33]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:33]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'out7[4]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:34]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:34]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'out7[3]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:35]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:35]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'out7[3]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:36]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:36]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'out7[2]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:37]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:37]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'out7[2]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:38]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:38]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'out7[1]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:39]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:39]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'out7[1]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:40]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:40]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'out7[0]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:41]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:41]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'out7[0]'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:42]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:42]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'Reset'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:46]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:46]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'Reset'. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:47]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc:47]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+Finished Parsing XDC File [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/home/vkedia05/Documents/369/ECE369group17/competition/Two4DigitDisplay.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/Top_Datapath_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/Top_Datapath_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2196.035 ; gain = 0.000 ; free physical = 1248 ; free virtual = 29048
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2196.035 ; gain = 0.000 ; free physical = 1248 ; free virtual = 29048
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [/home/vkedia05/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:21 ; elapsed = 00:00:23 . Memory (MB): peak = 2196.035 ; gain = 625.332 ; free physical = 1390 ; free virtual = 29149
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1482.731; parent = 1277.833; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3131.629; parent = 2164.023; children = 967.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a100tcsg324-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:21 ; elapsed = 00:00:23 . Memory (MB): peak = 2196.035 ; gain = 625.332 ; free physical = 1386 ; free virtual = 29149
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1482.731; parent = 1277.833; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3131.629; parent = 2164.023; children = 967.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:21 ; elapsed = 00:00:23 . Memory (MB): peak = 2196.035 ; gain = 625.332 ; free physical = 1387 ; free virtual = 29150
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1482.731; parent = 1277.833; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3131.629; parent = 2164.023; children = 967.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 2196.035 ; gain = 625.332 ; free physical = 1284 ; free virtual = 29094
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1482.731; parent = 1277.833; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3131.629; parent = 2164.023; children = 967.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   64 Bit       Adders := 1     
+	   2 Input   32 Bit       Adders := 4     
+	   3 Input   32 Bit       Adders := 1     
++---XORs : 
+	   2 Input     32 Bit         XORs := 1     
++---Registers : 
+	               32 Bit    Registers := 51    
+	                5 Bit    Registers := 7     
+	                2 Bit    Registers := 6     
+	                1 Bit    Registers := 18    
++---RAMs : 
+	             256K Bit	(8192 X 32 bit)          RAMs := 1     
++---Muxes : 
+	   2 Input   64 Bit        Muxes := 1     
+	  15 Input   64 Bit        Muxes := 1     
+	   2 Input   32 Bit        Muxes := 19    
+	   4 Input   32 Bit        Muxes := 5     
+	   8 Input   32 Bit        Muxes := 1     
+	   2 Input   16 Bit        Muxes := 1     
+	   4 Input    8 Bit        Muxes := 1     
+	   4 Input    5 Bit        Muxes := 1     
+	   2 Input    5 Bit        Muxes := 1     
+	  11 Input    4 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 2     
+	  21 Input    4 Bit        Muxes := 1     
+	  21 Input    2 Bit        Muxes := 4     
+	   2 Input    2 Bit        Muxes := 6     
+	   2 Input    1 Bit        Muxes := 41    
+	  11 Input    1 Bit        Muxes := 3     
+	  21 Input    1 Bit        Muxes := 9     
+	   3 Input    1 Bit        Muxes := 4     
+	   4 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 240 (col length:80)
+BRAMs: 270 (col length: RAMB18 80 RAMB36 40)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+DSP Report: Generating DSP ALUResult0, operation Mode is: A*B.
+DSP Report: operator ALUResult0 is absorbed into DSP ALUResult0.
+DSP Report: operator ALUResult0 is absorbed into DSP ALUResult0.
+DSP Report: Generating DSP ALUResult0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator ALUResult0 is absorbed into DSP ALUResult0.
+DSP Report: operator ALUResult0 is absorbed into DSP ALUResult0.
+DSP Report: Generating DSP ALUResult0, operation Mode is: A*B.
+DSP Report: operator ALUResult0 is absorbed into DSP ALUResult0.
+DSP Report: operator ALUResult0 is absorbed into DSP ALUResult0.
+DSP Report: Generating DSP ALUResult0, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator ALUResult0 is absorbed into DSP ALUResult0.
+DSP Report: operator ALUResult0 is absorbed into DSP ALUResult0.
+WARNING: [Synth 8-7129] Port Address[31] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[30] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[29] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[28] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[27] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[26] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[25] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[24] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[23] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[22] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[21] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[20] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[19] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[18] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[17] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[16] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[15] in module DataMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port WB_RegWrite in module HazardDetectionUnit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port WB_WriteReg[4] in module HazardDetectionUnit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port WB_WriteReg[3] in module HazardDetectionUnit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port WB_WriteReg[2] in module HazardDetectionUnit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port WB_WriteReg[1] in module HazardDetectionUnit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port WB_WriteReg[0] in module HazardDetectionUnit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[31] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[30] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[29] in module InstructionMemory is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Address[28] in module InstructionMemory is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-6851] RAM (memory_reg) has partial Byte Wide Write Enable pattern, however no output register found in fanout of RAM. Recommended to use supported Byte Wide Write Enable template. 
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:51 ; elapsed = 00:00:54 . Memory (MB): peak = 2196.035 ; gain = 625.332 ; free physical = 1410 ; free virtual = 29156
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1482.731; parent = 1277.833; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3131.629; parent = 2164.023; children = 967.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping Report
++------------------+------------+---------------+----------------+
+|Module Name       | RTL Object | Depth x Width | Implemented As | 
++------------------+------------+---------------+----------------+
+|InstructionMemory | memory     | 1024x31       | LUT            | 
++------------------+------------+---------------+----------------+
+
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++------------+------------+-----------+----------------------+-------------------+
+|Module Name | RTL Object | Inference | Size (Depth x Width) | Primitives        | 
++------------+------------+-----------+----------------------+-------------------+
+|DataMem     | memory_reg | Implied   | 8 K x 32             | RAM256X1S x 1024  | 
++------------+------------+-----------+----------------------+-------------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping    | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|ALU32Bit    | A*B            | 18     | 15     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|ALU32Bit    | (PCIN>>17)+A*B | 15     | 15     | -      | -      | 30     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|ALU32Bit    | A*B            | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|ALU32Bit    | (PCIN>>17)+A*B | 18     | 15     | -      | -      | 47     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:02 ; elapsed = 00:01:05 . Memory (MB): peak = 2196.035 ; gain = 625.332 ; free physical = 1419 ; free virtual = 29166
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1527.742; parent = 1322.907; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3131.629; parent = 2164.023; children = 967.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:09 ; elapsed = 00:01:12 . Memory (MB): peak = 2196.035 ; gain = 625.332 ; free physical = 1382 ; free virtual = 29114
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1563.340; parent = 1358.505; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3131.629; parent = 2164.023; children = 967.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++------------+------------+-----------+----------------------+-------------------+
+|Module Name | RTL Object | Inference | Size (Depth x Width) | Primitives        | 
++------------+------------+-----------+----------------------+-------------------+
+|DataMem     | memory_reg | Implied   | 8 K x 32             | RAM256X1S x 1024  | 
++------------+------------+-----------+----------------------+-------------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:13 ; elapsed = 00:01:16 . Memory (MB): peak = 2196.035 ; gain = 625.332 ; free physical = 1336 ; free virtual = 29065
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1563.340; parent = 1358.505; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3139.637; parent = 2172.031; children = 967.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:19 ; elapsed = 00:01:22 . Memory (MB): peak = 2196.035 ; gain = 625.332 ; free physical = 1349 ; free virtual = 29081
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1563.340; parent = 1358.505; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3145.574; parent = 2177.969; children = 967.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:19 ; elapsed = 00:01:22 . Memory (MB): peak = 2196.035 ; gain = 625.332 ; free physical = 1349 ; free virtual = 29081
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1563.340; parent = 1358.505; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3145.574; parent = 2177.969; children = 967.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:20 ; elapsed = 00:01:23 . Memory (MB): peak = 2196.035 ; gain = 625.332 ; free physical = 1349 ; free virtual = 29080
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1563.340; parent = 1358.505; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3145.574; parent = 2177.969; children = 967.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:20 ; elapsed = 00:01:23 . Memory (MB): peak = 2196.035 ; gain = 625.332 ; free physical = 1349 ; free virtual = 29080
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1563.340; parent = 1358.505; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3145.574; parent = 2177.969; children = 967.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:20 ; elapsed = 00:01:23 . Memory (MB): peak = 2196.035 ; gain = 625.332 ; free physical = 1349 ; free virtual = 29080
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1563.340; parent = 1358.505; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3145.574; parent = 2177.969; children = 967.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:20 ; elapsed = 00:01:23 . Memory (MB): peak = 2196.035 ; gain = 625.332 ; free physical = 1349 ; free virtual = 29080
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1563.340; parent = 1358.505; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3145.574; parent = 2177.969; children = 967.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping  | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|ALU32Bit    | A*B          | 17     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|ALU32Bit    | A*B          | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|ALU32Bit    | PCIN>>17+A*B | 17     | 18     | -      | -      | 47     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+----------+------+
+|      |Cell      |Count |
++------+----------+------+
+|1     |BUFG      |     1|
+|2     |CARRY4    |    62|
+|3     |DSP48E1   |     3|
+|4     |LUT1      |    32|
+|5     |LUT2      |   235|
+|6     |LUT3      |    48|
+|7     |LUT4      |   193|
+|8     |LUT5      |   524|
+|9     |LUT6      |  1690|
+|10    |MUXF7     |   436|
+|11    |MUXF8     |   128|
+|12    |RAM256X1S |  1024|
+|13    |FDCE      |   105|
+|14    |FDRE      |  1658|
+|15    |IBUF      |     2|
+|16    |OBUF      |   162|
++------+----------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:20 ; elapsed = 00:01:24 . Memory (MB): peak = 2196.035 ; gain = 625.332 ; free physical = 1349 ; free virtual = 29080
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1563.340; parent = 1358.505; children = 204.898
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3145.574; parent = 2177.969; children = 967.605
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 46 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:16 ; elapsed = 00:01:20 . Memory (MB): peak = 2196.035 ; gain = 470.582 ; free physical = 1392 ; free virtual = 29123
+Synthesis Optimization Complete : Time (s): cpu = 00:01:20 ; elapsed = 00:01:24 . Memory (MB): peak = 2196.035 ; gain = 625.332 ; free physical = 1392 ; free virtual = 29123
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:00.1 . Memory (MB): peak = 2196.035 ; gain = 0.000 ; free physical = 1514 ; free virtual = 29243
+INFO: [Netlist 29-17] Analyzing 1653 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2207.914 ; gain = 0.000 ; free physical = 1412 ; free virtual = 29142
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 1024 instances were transformed.
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 1024 instances
+
+Synth Design complete, checksum: 85d28842
+INFO: [Common 17-83] Releasing license: Synthesis
+61 Infos, 133 Warnings, 32 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:37 ; elapsed = 00:01:36 . Memory (MB): peak = 2207.914 ; gain = 887.625 ; free physical = 1609 ; free virtual = 29339
+INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
+INFO: [Common 17-1381] The checkpoint '/home/vkedia05/Documents/369/ECE369group17/competition/vivado_proj/lab4.runs/synth_1/Top_Datapath.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file Top_Datapath_utilization_synth.rpt -pb Top_Datapath_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Mon Nov 30 13:53:24 2026...
