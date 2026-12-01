@@ -67,7 +67,6 @@ module Controller(Opcode, Funct, Rt,
     localparam ANDI   = 6'b001100;
     localparam ORI    = 6'b001101;
     localparam XORI   = 6'b001110;
-    localparam MUL    = 6'b011100;   // with Funct = 000010
     localparam LB     = 6'b100000;
     localparam LH     = 6'b100001;
     localparam LW     = 6'b100011;
@@ -86,7 +85,8 @@ module Controller(Opcode, Funct, Rt,
     localparam F_XOR = 6'b100110;
     localparam F_NOR = 6'b100111;
     localparam F_SLT = 6'b101010;
-    localparam F_MUL = 6'b000010;    // under opcode MUL
+    localparam F_ABSDIFF = 6'b111111;
+    localparam F_ABSDIFF = 6'b111111;
 
     // ---------------- Rt codes (opcode REGIMM) ----------------
     localparam RT_BLTZ = 5'b00000;
@@ -123,6 +123,7 @@ module Controller(Opcode, Funct, Rt,
                     F_XOR: ALUControl = 5'd5;        // xor
                     F_NOR: ALUControl = 5'd6;        // nor
                     F_SLT: ALUControl = 5'd9;        // slt
+                    F_ABSDIFF: ALUControl = 5'd14;   // absdiff
                     F_SLL: begin                     // sll (also nop)
                         ALUControl = 5'd7;
                         Shift      = 1'b1;
@@ -137,14 +138,6 @@ module Controller(Opcode, Funct, Rt,
                     end
                     default: RegWrite = 1'b0;        // unknown: do nothing
                 endcase
-            end
-
-            MUL: begin
-                if (Funct == F_MUL) begin
-                    RegWrite   = 1'b1;
-                    RegDst     = 2'b01;              // rd
-                    ALUControl = 5'd2;               // mul
-                end
             end
 
             // ================= I-TYPE ARITHMETIC / LOGIC =================

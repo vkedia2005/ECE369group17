@@ -229,35 +229,23 @@ checkPos:   sll     $t4, $s4, 7             # r * row_stride: 32 cols*4 = 128 = 
             add     $t4, $t4, $a1           # $t4 = &frame[r][c]
 
             # ---------------- ROW 0 ----------------
-            # Load all 4 pixels back-to-back first so no load result is used immediately
             lw      $t0, 0($t4)             # f[0][0]
             lw      $t1, 4($t4)             # f[0][1]
             lw      $t2, 8($t4)             # f[0][2]
             lw      $t3, 12($t4)            # f[0][3]
 
-            # NOTE FOR NOAH'S CUSTOM INSTRUCTION:
-            # Once absdiff is ready, each 3-line sub/bgez/sub block below becomes 1 line:
-            #   absdiff $t0, $t0, $a0
-            sub     $t0, $t0, $a0            # d0 = f[0][0] - w[0][0]
-            sub     $t1, $t1, $a3            # d1 = f[0][1] - w[0][1]
-            sub     $t2, $t2, $t8            # d2 = f[0][2] - w[0][2]
-            sub     $t3, $t3, $t9            # d3 = f[0][3] - w[0][3]
-            # (all 4 subtracts first, so no bgez waits on the sub right before it)
-            bgez    $t0, r0_n1
-            sub     $t0, $zero, $t0
-r0_n1:      bgez    $t1, r0_n2
-            sub     $t1, $zero, $t1
-r0_n2:      bgez    $t2, r0_n3
-            sub     $t2, $zero, $t2
-r0_n3:      bgez    $t3, r0_n4
-            sub     $t3, $zero, $t3
-r0_n4:      add     $t0, $t0, $t1           # row0_sum = d0 + d1
+            absdiff $t0, $t0, $a0           # |f[0][0] - w[0][0]|
+            absdiff $t1, $t1, $a3           # |f[0][1] - w[0][1]|
+            absdiff $t2, $t2, $t8           # |f[0][2] - w[0][2]|
+            absdiff $t3, $t3, $t9           # |f[0][3] - w[0][3]|
+
+            add     $t0, $t0, $t1           # row0_sum = d0 + d1
             add     $t2, $t2, $t3           # d2 + d3
             add     $t0, $t0, $t2           # $t0 = running sum after Row 0
 
-            # Early Exit Check 1: if sum >= best ($t7), abort immediately
-            slt     $t1, $t0, $t7           # running sum < best ?
-            beq     $t1, $zero, notBetter
+            # Early Exit Check 1: if sum > best ($t7), abort immediately
+            slt     $t1, $t7, $t0           # best < running sum ?
+            bne     $t1, $zero, notBetter
 
             # ---------------- ROW 1 ----------------
             add     $t4, $t4, $s1           # advance frame pointer by +row_stride
@@ -267,28 +255,20 @@ r0_n4:      add     $t0, $t0, $t1           # row0_sum = d0 + d1
             lw      $t2, 8($t4)             # f[1][2]
             lw      $t3, 12($t4)            # f[1][3]
 
-            sub     $t0, $t0, $s0            # d0 = f[1][0] - w[1][0]
-            sub     $t1, $t1, $s2            # d1 = f[1][1] - w[1][1]
-            sub     $t2, $t2, $s3            # d2 = f[1][2] - w[1][2]
-            sub     $t3, $t3, $s7            # d3 = f[1][3] - w[1][3]
-            # (all 4 subtracts first, so no bgez waits on the sub right before it)
-            bgez    $t0, r1_n1
-            sub     $t0, $zero, $t0
-r1_n1:      bgez    $t1, r1_n2
-            sub     $t1, $zero, $t1
-r1_n2:      bgez    $t2, r1_n3
-            sub     $t2, $zero, $t2
-r1_n3:      bgez    $t3, r1_n4
-            sub     $t3, $zero, $t3
-r1_n4:      add     $t0, $t0, $t1
+            absdiff $t0, $t0, $s0           # |f[1][0] - w[1][0]|
+            absdiff $t1, $t1, $s2           # |f[1][1] - w[1][1]|
+            absdiff $t2, $t2, $s3           # |f[1][2] - w[1][2]|
+            absdiff $t3, $t3, $s7           # |f[1][3] - w[1][3]|
+
+            add     $t0, $t0, $t1
             add     $t2, $t2, $t3
             lw      $t1, -4($sp)            # reload previous running sum
             add     $t0, $t0, $t2
             add     $t0, $t0, $t1           # $t0 = running sum after Row 1
 
             # Early Exit Check 2
-            slt     $t1, $t0, $t7
-            beq     $t1, $zero, notBetter
+            slt     $t1, $t7, $t0
+            bne     $t1, $zero, notBetter
 
             # ---------------- ROW 2 ----------------
             add     $t4, $t4, $s1           # advance frame pointer by +row_stride
@@ -298,28 +278,20 @@ r1_n4:      add     $t0, $t0, $t1
             lw      $t2, 8($t4)             # f[2][2]
             lw      $t3, 12($t4)            # f[2][3]
 
-            sub     $t0, $t0, $t6            # d0 = f[2][0] - w[2][0]
-            sub     $t1, $t1, $gp            # d1 = f[2][1] - w[2][1]
-            sub     $t2, $t2, $fp            # d2 = f[2][2] - w[2][2]
-            sub     $t3, $t3, $a2            # d3 = f[2][3] - w[2][3]
-            # (all 4 subtracts first, so no bgez waits on the sub right before it)
-            bgez    $t0, r2_n1
-            sub     $t0, $zero, $t0
-r2_n1:      bgez    $t1, r2_n2
-            sub     $t1, $zero, $t1
-r2_n2:      bgez    $t2, r2_n3
-            sub     $t2, $zero, $t2
-r2_n3:      bgez    $t3, r2_n4
-            sub     $t3, $zero, $t3
-r2_n4:      add     $t0, $t0, $t1
+            absdiff $t0, $t0, $t6           # |f[2][0] - w[2][0]|
+            absdiff $t1, $t1, $gp           # |f[2][1] - w[2][1]|
+            absdiff $t2, $t2, $fp           # |f[2][2] - w[2][2]|
+            absdiff $t3, $t3, $a2           # |f[2][3] - w[2][3]|
+
+            add     $t0, $t0, $t1
             add     $t2, $t2, $t3
             lw      $t1, -4($sp)            # reload previous running sum
             add     $t0, $t0, $t2
             add     $t0, $t0, $t1           # $t0 = running sum after Row 2
 
             # Early Exit Check 3
-            slt     $t1, $t0, $t7
-            beq     $t1, $zero, notBetter
+            slt     $t1, $t7, $t0
+            bne     $t1, $zero, notBetter
 
             # ---------------- ROW 3 ----------------
             add     $t4, $t4, $s1           # advance frame pointer by +row_stride
@@ -330,30 +302,23 @@ r2_n4:      add     $t0, $t0, $t1
             lw      $t3, 12($t4)            # f[3][3]
 
             lw      $t4, 0($sp)             # w[3][0]
-            sub     $t0, $t0, $t4
-            bgez    $t0, r3_p0
-            sub     $t0, $zero, $t0
-r3_p0:      lw      $t4, 4($sp)             # w[3][1]
-            sub     $t1, $t1, $t4
-            bgez    $t1, r3_p1
-            sub     $t1, $zero, $t1
-r3_p1:      lw      $t4, 8($sp)             # w[3][2]
-            sub     $t2, $t2, $t4
-            bgez    $t2, r3_p2
-            sub     $t2, $zero, $t2
-r3_p2:      lw      $t4, 12($sp)            # w[3][3]
-            sub     $t3, $t3, $t4
-            bgez    $t3, r3_p3
-            sub     $t3, $zero, $t3
-r3_p3:      add     $t0, $t0, $t1
+            absdiff $t0, $t0, $t4
+            lw      $t4, 4($sp)             # w[3][1]
+            absdiff $t1, $t1, $t4
+            lw      $t4, 8($sp)             # w[3][2]
+            absdiff $t2, $t2, $t4
+            lw      $t4, 12($sp)            # w[3][3]
+            absdiff $t3, $t3, $t4
+
+            add     $t0, $t0, $t1
             add     $t2, $t2, $t3
             lw      $t1, -4($sp)            # reload previous running sum
             add     $t0, $t0, $t2
             add     $t0, $t0, $t1           # $t0 = final 16-pixel SAD
 
-            # Final check: sum < best ($t7) ?
-            slt     $t1, $t0, $t7
-            beq     $t1, $zero, notBetter
+            # Final check: sum <= best ($t7) ? (i.e., abort if best < sum)
+            slt     $t1, $t7, $t0
+            bne     $t1, $zero, notBetter
             add     $t7, $t0, $zero         # best SAD = sum
             add     $v0, $s4, $zero         # best row = r
             add     $v1, $s5, $zero         # best col = c

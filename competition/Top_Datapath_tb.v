@@ -31,7 +31,7 @@
 module Top_Datapath_tb();
 
     // ---------------- settings ----------------
-    parameter CLK_DELAY  = 5;            // ns. Simulation clock period = 2 * CLK_DELAY = 10 ns
+    parameter CLK_DELAY  = 7;            // ns. Simulation clock period = 2 * CLK_DELAY = 10 ns
     parameter MAX_CYCLES = 20000000;     // safety limit
     parameter EXP_CHECK  = 0;            // 1 = compare with EXP_ROW / EXP_COL / EXP_SAD below
     parameter EXP_ROW    = 0;            // fill in once the competition answer is known
