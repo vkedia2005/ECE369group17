@@ -31,12 +31,12 @@
 module Top_Datapath_tb();
 
     // ---------------- settings ----------------
-    parameter CLK_DELAY  = 7;            // ns. Simulation clock period = 2 * CLK_DELAY = 10 ns
+    parameter CLK_DELAY  = 7;            // ns. Simulation clock period = 2 * CLK_DELAY = 14 ns
     parameter MAX_CYCLES = 20000000;     // safety limit
-    parameter EXP_CHECK  = 0;            // 1 = compare with EXP_ROW / EXP_COL / EXP_SAD below
-    parameter EXP_ROW    = 0;            // fill in once the competition answer is known
-    parameter EXP_COL    = 0;
-    parameter EXP_SAD    = 0;
+    parameter EXP_CHECK  = 1;            // 1 = compare with EXP_ROW / EXP_COL / EXP_SAD below
+    parameter EXP_ROW    = 27;           // competition answer (brute-force checked: unique minimum)
+    parameter EXP_COL    = 34;
+    parameter EXP_SAD    = 14;
 
     reg         Clk;
     reg         Rst;
@@ -44,7 +44,7 @@ module Top_Datapath_tb();
     wire [31:0] WriteData;
     wire [31:0] V0;
     wire [31:0] V1;
-    wire [31:0] SAD;
+    wire [15:0] SAD;            // 16-bit SAD port (see Top_Datapath)
     wire        Stall;
     wire        Flush;
 

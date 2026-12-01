@@ -59,8 +59,8 @@ module RegisterFile(ReadRegister1, ReadRegister2, WriteRegister, WriteData, RegW
     input Clk;
 
     // Outputs
-    output reg [31:0] ReadData1;
-    output reg [31:0] ReadData2;
+    output [31:0] ReadData1;
+    output [31:0] ReadData2;
     output [31:0] V0;     // $v0 ($2): row of the current minimum SAD (Lab 7 display)
     output [31:0] V1;     // $v1 ($3): col of the current minimum SAD (Lab 7 display)
     output [31:0] SAD;    // $t7 ($15): current minimum SAD (competition testbench / display)
@@ -86,18 +86,16 @@ module RegisterFile(ReadRegister1, ReadRegister2, WriteRegister, WriteData, RegW
         end
     end
 
-    // Read operation: Falling edge of the clock (with same-cycle WB write-before-read bypass)
-    always @(negedge Clk) begin
-        if (RegWrite == 1'b1 && WriteRegister != 5'd0 && WriteRegister == ReadRegister1)
-            ReadData1 <= WriteData;
-        else
-            ReadData1 <= reg_file[ReadRegister1];
-
-        if (RegWrite == 1'b1 && WriteRegister != 5'd0 && WriteRegister == ReadRegister2)
-            ReadData2 <= WriteData;
-        else
-            ReadData2 <= reg_file[ReadRegister2];
-    end
+    // Combinational read with write-through bypass (Lab 8 critical-path fix).
+    // The old version read on the falling edge, so every path from the register
+    // file into the ID stage (branch compare -> flush/stall -> IF/ID) only had half
+    // a clock period. Reading combinationally gives ID the full cycle. Behavior is
+    // the same: the value ID/EX captures at the rising edge is identical, and a
+    // register being written by WB this cycle is still passed straight through.
+    assign ReadData1 = (RegWrite && WriteRegister != 5'd0 && WriteRegister == ReadRegister1)
+                       ? WriteData : reg_file[ReadRegister1];
+    assign ReadData2 = (RegWrite && WriteRegister != 5'd0 && WriteRegister == ReadRegister2)
+                       ? WriteData : reg_file[ReadRegister2];
 
     // Lab 7: $v0/$v1 straight to the top level for the 7-segment display
     assign V0 = reg_file[2];

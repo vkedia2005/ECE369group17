@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="Top_Datapath_tb_func_impl.wdb" id="1">
+         <top_modules>
+            <top_module name="Top_Datapath_tb" />
+            <top_module name="glbl" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000000000 ms"></ZoomStartTime>
+      <ZoomEndTime time="5.919125993 ms"></ZoomEndTime>
+      <Cursor1Time time="2.949142000 ms"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="276"></NameColumnWidth>
+      <ValueColumnWidth column_width="120"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="28" />
+   <wvobject type="logic" fp_name="/Top_Datapath_tb/Clk">
+      <obj_property name="ElementShortName">Clk</obj_property>
+      <obj_property name="ObjectShortName">Clk</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/Top_Datapath_tb/Rst">
+      <obj_property name="ElementShortName">Rst</obj_property>
+      <obj_property name="ObjectShortName">Rst</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/PC">
+      <obj_property name="ElementShortName">PC[31:0]</obj_property>
+      <obj_property name="ObjectShortName">PC[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/WriteData">
+      <obj_property name="ElementShortName">WriteData[31:0]</obj_property>
+      <obj_property name="ObjectShortName">WriteData[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/V0">
+      <obj_property name="ElementShortName">V0[31:0]</obj_property>
+      <obj_property name="ObjectShortName">V0[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/V1">
+      <obj_property name="ElementShortName">V1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">V1[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/SAD">
+      <obj_property name="ElementShortName">SAD[15:0]</obj_property>
+      <obj_property name="ObjectShortName">SAD[15:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/Top_Datapath_tb/Stall">
+      <obj_property name="ElementShortName">Stall</obj_property>
+      <obj_property name="ObjectShortName">Stall</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/Top_Datapath_tb/Flush">
+      <obj_property name="ElementShortName">Flush</obj_property>
+      <obj_property name="ObjectShortName">Flush</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/cycle">
+      <obj_property name="ElementShortName">cycle[31:0]</obj_property>
+      <obj_property name="ObjectShortName">cycle[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/stalls">
+      <obj_property name="ElementShortName">stalls[31:0]</obj_property>
+      <obj_property name="ObjectShortName">stalls[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/flushes">
+      <obj_property name="ElementShortName">flushes[31:0]</obj_property>
+      <obj_property name="ObjectShortName">flushes[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/updates">
+      <obj_property name="ElementShortName">updates[31:0]</obj_property>
+      <obj_property name="ObjectShortName">updates[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/lastV0">
+      <obj_property name="ElementShortName">lastV0[31:0]</obj_property>
+      <obj_property name="ObjectShortName">lastV0[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/lastV1">
+      <obj_property name="ElementShortName">lastV1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">lastV1[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/lastSAD">
+      <obj_property name="ElementShortName">lastSAD[31:0]</obj_property>
+      <obj_property name="ObjectShortName">lastSAD[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/lastNonzeroPC">
+      <obj_property name="ElementShortName">lastNonzeroPC[31:0]</obj_property>
+      <obj_property name="ObjectShortName">lastNonzeroPC[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/lastNonzeroCycle">
+      <obj_property name="ElementShortName">lastNonzeroCycle[31:0]</obj_property>
+      <obj_property name="ObjectShortName">lastNonzeroCycle[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="other" fp_name="/Top_Datapath_tb/lastNonzeroTime">
+      <obj_property name="ElementShortName">lastNonzeroTime</obj_property>
+      <obj_property name="ObjectShortName">lastNonzeroTime</obj_property>
+   </wvobject>
+   <wvobject type="other" fp_name="/Top_Datapath_tb/startTime">
+      <obj_property name="ElementShortName">startTime</obj_property>
+      <obj_property name="ObjectShortName">startTime</obj_property>
+   </wvobject>
+   <wvobject type="other" fp_name="/Top_Datapath_tb/endTime">
+      <obj_property name="ElementShortName">endTime</obj_property>
+      <obj_property name="ObjectShortName">endTime</obj_property>
+   </wvobject>
+   <wvobject type="other" fp_name="/Top_Datapath_tb/simPeriod">
+      <obj_property name="ElementShortName">simPeriod</obj_property>
+      <obj_property name="ObjectShortName">simPeriod</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/CLK_DELAY">
+      <obj_property name="ElementShortName">CLK_DELAY[31:0]</obj_property>
+      <obj_property name="ObjectShortName">CLK_DELAY[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/MAX_CYCLES">
+      <obj_property name="ElementShortName">MAX_CYCLES[31:0]</obj_property>
+      <obj_property name="ObjectShortName">MAX_CYCLES[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/EXP_CHECK">
+      <obj_property name="ElementShortName">EXP_CHECK[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP_CHECK[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/EXP_ROW">
+      <obj_property name="ElementShortName">EXP_ROW[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP_ROW[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/EXP_COL">
+      <obj_property name="ElementShortName">EXP_COL[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP_COL[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/Top_Datapath_tb/EXP_SAD">
+      <obj_property name="ElementShortName">EXP_SAD[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP_SAD[31:0]</obj_property>
+   </wvobject>
+</wave_config>

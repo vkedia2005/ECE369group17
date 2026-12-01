@@ -9,7 +9,8 @@ module Top_Datapath #(
     output [31:0] WriteData,
     output [31:0] V0,           // $v0 = row of the current minimum SAD
     output [31:0] V1,           // $v1 = col of the current minimum SAD
-    output [31:0] SAD,          // $t7 = current minimum SAD value
+    output [15:0] SAD,          // $t7[15:0] = current minimum SAD (16 bits so the post-impl
+                                //   Top_Datapath build fits the FPGA's 160 output pins)
     output        Stall,        // 1 = hazard unit inserted a bubble this cycle
     output        Flush         // 1 = a taken branch/jump flushed the fetched instruction
 );
@@ -220,6 +221,9 @@ module Top_Datapath #(
         .ControlMux_Stall(ControlMux_Stall)
     );
 
+    wire [31:0] RF_SAD;
+    assign SAD = RF_SAD[15:0];
+
     RegisterFile RegFile (
         .ReadRegister1(ID_Instruction[25:21]),
         .ReadRegister2(ID_Instruction[20:16]),
@@ -231,7 +235,7 @@ module Top_Datapath #(
         .ReadData2(ID_ReadData2),
         .V0(V0),
         .V1(V1),
-        .SAD(SAD)
+        .SAD(RF_SAD)
     );
 
     SignExtension SignExt (

@@ -86,7 +86,6 @@ module Controller(Opcode, Funct, Rt,
     localparam F_NOR = 6'b100111;
     localparam F_SLT = 6'b101010;
     localparam F_ABSDIFF = 6'b111111;
-    localparam F_ABSDIFF = 6'b111111;
 
     // ---------------- Rt codes (opcode REGIMM) ----------------
     localparam RT_BLTZ = 5'b00000;
