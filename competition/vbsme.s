@@ -123,233 +123,357 @@ exit:       j       exit                    # infinite loop: end of program
 #     Row 1: $s0, $s2, $s3, $s7
 #     Row 2: $t6, $gp, $fp, $a2
 #     Row 3: 0($sp), 4($sp), 8($sp), 12($sp)  (and saved $ra at 16($sp))
-vbsme:      addi    $sp, $sp, -20           # allocate 5 words on stack
-            sw      $ra, 16($sp)            # save main's return address
-
-            addi    $v0, $zero, 0           # best row = 0
-            addi    $v1, $zero, 0           # best col = 0
-
-            # Read dimensions dynamically from asize (works for 32x32 and 64x64)
-            lw      $t0, 0($a0)             # i = frame rows
-            lw      $s1, 4($a0)             # j = frame cols
-            lw      $t1, 8($a0)             # k = window rows
-            lw      $t2, 12($a0)            # l = window cols
-
-            sub     $t3, $t0, $t1           # bottom = i - k
-            sub     $t4, $s1, $t2           # right  = j - l
-            sll     $s1, $s1, 2             # $s1 = row stride in bytes (j * 4)
-
-            sll     $t5, $t3, 16            # $t5 = (bottom << 16) | (top = 0)
-            sll     $s6, $t4, 16            # $s6 = (right  << 16) | (left = 0)
-
-            addi    $t7, $zero, -1          # $t7 = 0xFFFFFFFF
-            srl     $t7, $t7, 1             # $t7 = 0x7FFFFFFF (largest positive int)
-
-            # Hoist window values once per vbsme call
-            lw      $a0, 0($a2)             # w[0][0]
-            lw      $a3, 4($a2)             # w[0][1]
-            lw      $t8, 8($a2)             # w[0][2]
-            lw      $t9, 12($a2)            # w[0][3]
-
-            lw      $s0, 16($a2)            # w[1][0]
-            lw      $s2, 20($a2)            # w[1][1]
-            lw      $s3, 24($a2)            # w[1][2]
-            lw      $s7, 28($a2)            # w[1][3]
-
-            lw      $t6, 32($a2)            # w[2][0]
-            lw      $gp, 36($a2)            # w[2][1]
-            lw      $fp, 40($a2)            # w[2][2]
-
-            lw      $t0, 48($a2)            # w[3][0]
-            lw      $t1, 52($a2)            # w[3][1]
-            lw      $t2, 56($a2)            # w[3][2]
-            lw      $t3, 60($a2)            # w[3][3]
-            sw      $t0, 0($sp)             # cache w[3][0]
-            sw      $t1, 4($sp)             # cache w[3][1]
-            sw      $t2, 8($sp)             # cache w[3][2]
-            sw      $t3, 12($sp)            # cache w[3][3]
-            lw      $a2, 44($a2)            # w[2][3] (loaded last since $a2 held window ptr)
-
-layer:      andi    $t0, $t5, 0xFFFF        # top
-            srl     $t1, $t5, 16            # bottom
-            slt     $t3, $t1, $t0           # bottom < top ?
-            bne     $t3, $zero, doneAll     #   yes -> every position visited
-
-            andi    $t2, $s6, 0xFFFF        # left
-            srl     $t4, $s6, 16            # right
-            slt     $t3, $t4, $t2           # right < left ?
-            bne     $t3, $zero, doneAll     #   yes -> every position visited
-
-            add     $s4, $t0, $zero         # r = top
-            add     $s5, $t2, $zero         # c = left
-
-goRight:    jal     checkPos
-            addi    $s5, $s5, 1             # c++
-            srl     $t4, $s6, 16            # right
-            slt     $t3, $t4, $s5           # right < c ?
-            beq     $t3, $zero, goRight     #   no -> keep going right
-            add     $s5, $t4, $zero         # c = right
-            andi    $t0, $t5, 0xFFFF        # top
-            addi    $s4, $t0, 1             # r = top + 1
-
-goDown:     srl     $t1, $t5, 16            # bottom
-            slt     $t3, $t1, $s4           # bottom < r ?
-            bne     $t3, $zero, doneDown    #   yes -> leg finished
-            jal     checkPos
-            addi    $s4, $s4, 1             # r++
-            j       goDown
-
-doneDown:   andi    $t0, $t5, 0xFFFF        # top
-            srl     $t1, $t5, 16            # bottom
-            slt     $t3, $t0, $t1           # top < bottom ?
-            beq     $t3, $zero, doneLeft    #   no -> layer is one row tall
-            add     $s4, $t1, $zero         # r = bottom
-            srl     $t4, $s6, 16            # right
-            addi    $s5, $t4, -1            # c = right - 1
-
-goLeft:     andi    $t2, $s6, 0xFFFF        # left
-            slt     $t3, $s5, $t2           # c < left ?
-            bne     $t3, $zero, doneLeft    #   yes -> leg finished
-            jal     checkPos
-            addi    $s5, $s5, -1            # c--
-            j       goLeft
-
-doneLeft:   andi    $t2, $s6, 0xFFFF        # left
-            srl     $t4, $s6, 16            # right
-            slt     $t3, $t2, $t4           # left < right ?
-            beq     $t3, $zero, shrink      #   no -> layer is one col wide
-            add     $s5, $t2, $zero         # c = left
-            srl     $t1, $t5, 16            # bottom
-            addi    $s4, $t1, -1            # r = bottom - 1
-
-goUp:       andi    $t0, $t5, 0xFFFF        # top
-            slt     $t3, $t0, $s4           # top < r ?
-            beq     $t3, $zero, shrink      #   no -> reached the top
-            jal     checkPos
-            addi    $s4, $s4, -1            # r--
-            j       goUp
-
-shrink:     addi    $t5, $t5, 1             # top++
-            addi    $t0, $zero, -1          # $t0 = 0xFFFFFFFF (-1)
-            sll     $t0, $t0, 16            # $t0 = 0xFFFF0000 (-1 in upper 16 bits)
-            add     $t5, $t5, $t0           # bottom--
-            addi    $s6, $s6, 1             # left++
-            add     $s6, $s6, $t0           # right--
+# ---------------------------------------------------------------------------
+# Lab 8 software tuning (same search order and same result as before):
+#   * checkPos is inlined into each of the 4 spiral legs: no jal/jr per position.
+#   * The frame pointer $t4 is kept per leg (+4, +256, -4, -256) instead of being
+#     rebuilt every position; rows use fixed offsets 0/256/512/768 (64 cols * 4).
+#   * Window row 3 lives in $at,$k0,$k1,$ra (no stack loads, no load-use stalls);
+#     the running SAD stays in $s1 (no stack spill/reload).
+#   * Each early-exit slt/bne pair has the next row's first load between them,
+#     and each loop branch has the pointer update before it, so no branch stalls.
+# ---------------------------------------------------------------------------
+vbsme:      addi    $sp, $sp, -4                    # save main's $ra ($ra is reused for w[3][3])
+            sw      $ra, 0($sp)
+            addi    $v0, $zero, 0                   # best row = 0
+            addi    $v1, $zero, 0                   # best col = 0
+            lw      $t0, 0($a0)                     # i = frame rows
+            lw      $t2, 4($a0)                     # j = frame cols
+            lw      $t1, 8($a0)                     # k = window rows
+            lw      $t3, 12($a0)                    # l = window cols
+            sub     $t0, $t0, $t1                   # bottom = i - k
+            sub     $t2, $t2, $t3                   # right  = j - l
+            sll     $t5, $t0, 16                    # $t5 = (bottom << 16) | (top = 0)
+            sll     $s6, $t2, 16                    # $s6 = (right << 16) | (left = 0)
+            addi    $t7, $zero, -1
+            srl     $t7, $t7, 1                     # $t7 = 0x7FFFFFFF (best SAD so far)
+            lw      $a0, 0($a2)                     # w[0][0]
+            lw      $a3, 4($a2)                     # w[0][1]
+            lw      $t8, 8($a2)                     # w[0][2]
+            lw      $t9, 12($a2)                    # w[0][3]
+            lw      $s0, 16($a2)                    # w[1][0]
+            lw      $s2, 20($a2)                    # w[1][1]
+            lw      $s3, 24($a2)                    # w[1][2]
+            lw      $s7, 28($a2)                    # w[1][3]
+            lw      $t6, 32($a2)                    # w[2][0]
+            lw      $gp, 36($a2)                    # w[2][1]
+            lw      $fp, 40($a2)                    # w[2][2]
+            lw      $at, 48($a2)                    # w[3][0]
+            lw      $k0, 52($a2)                    # w[3][1]
+            lw      $k1, 56($a2)                    # w[3][2]
+            lw      $ra, 60($a2)                    # w[3][3]
+            lw      $a2, 44($a2)                    # w[2][3] (last: $a2 held the window pointer)
+layer:      andi    $t0, $t5, 0xFFFF                # top
+            srl     $t1, $t5, 16                    # bottom
+            slt     $t3, $t1, $t0                   # bottom < top ?
+            bne     $t3, $zero, doneAll
+            andi    $t2, $s6, 0xFFFF                # left
+            srl     $t3, $s6, 16                    # right
+            slt     $t3, $t3, $t2                   # right < left ?
+            bne     $t3, $zero, doneAll
+            add     $s4, $t0, $zero                 # r = top
+            add     $s5, $t2, $zero                 # c = left
+            sll     $t4, $s4, 8                     # pointer = &frame[r][c] = r*256 + c*4 + frame
+            sll     $t0, $s5, 2
+            add     $t4, $t4, $t0
+            add     $t4, $t4, $a1
+goRight:    lw      $t0, 0($t4)                     # f[0][0]  (row 0 of the 4x4 block at $t4)
+            lw      $t1, 4($t4)
+            lw      $t2, 8($t4)
+            lw      $t3, 12($t4)
+            absdiff $t0, $t0, $a0                   # |f[0][0] - w[0][0]|
+            absdiff $t1, $t1, $a3
+            absdiff $t2, $t2, $t8
+            absdiff $t3, $t3, $t9
+            add     $t0, $t0, $t1
+            add     $t2, $t2, $t3
+            add     $s1, $t0, $t2                   # running SAD after row 0 (kept in $s1, no stack spill)
+            slt     $t1, $t7, $s1                   # best < running sum ?  (sum <= best keeps going)
+            lw      $t0, 256($t4)                   # next row load fills the slot so bne does not stall
+            bne     $t1, $zero, nbR                 # early exit: strictly worse
+            lw      $t1, 260($t4)
+            lw      $t2, 264($t4)
+            lw      $t3, 268($t4)
+            absdiff $t0, $t0, $s0                   # |f[1][0] - w[1][0]|
+            absdiff $t1, $t1, $s2
+            absdiff $t2, $t2, $s3
+            absdiff $t3, $t3, $s7
+            add     $t0, $t0, $t1
+            add     $t2, $t2, $t3
+            add     $t0, $t0, $t2
+            add     $s1, $s1, $t0                   # running SAD after row 1
+            slt     $t1, $t7, $s1                   # best < running sum ?  (sum <= best keeps going)
+            lw      $t0, 512($t4)                   # next row load fills the slot so bne does not stall
+            bne     $t1, $zero, nbR                 # early exit: strictly worse
+            lw      $t1, 516($t4)
+            lw      $t2, 520($t4)
+            lw      $t3, 524($t4)
+            absdiff $t0, $t0, $t6                   # |f[2][0] - w[2][0]|
+            absdiff $t1, $t1, $gp
+            absdiff $t2, $t2, $fp
+            absdiff $t3, $t3, $a2
+            add     $t0, $t0, $t1
+            add     $t2, $t2, $t3
+            add     $t0, $t0, $t2
+            add     $s1, $s1, $t0                   # running SAD after row 2
+            slt     $t1, $t7, $s1                   # best < running sum ?  (sum <= best keeps going)
+            lw      $t0, 768($t4)                   # next row load fills the slot so bne does not stall
+            bne     $t1, $zero, nbR                 # early exit: strictly worse
+            lw      $t1, 772($t4)
+            lw      $t2, 776($t4)
+            lw      $t3, 780($t4)
+            absdiff $t0, $t0, $at                   # |f[3][0] - w[3][0]|
+            absdiff $t1, $t1, $k0
+            absdiff $t2, $t2, $k1
+            absdiff $t3, $t3, $ra
+            add     $t0, $t0, $t1
+            add     $t2, $t2, $t3
+            add     $t0, $t0, $t2
+            add     $s1, $s1, $t0                   # running SAD after row 3
+            slt     $t1, $t7, $s1                   # best < running sum ?  (sum <= best keeps going)
+            bne     $t1, $zero, nbR                 # early exit: strictly worse
+            add     $t7, $s1, $zero                 # best SAD = sum
+            add     $v0, $s4, $zero                 # best row = r
+            add     $v1, $s5, $zero                 # best col = c
+nbR:        addi    $s5, $s5, 1                     # c++
+            srl     $t2, $s6, 16                    # right
+            slt     $t3, $t2, $s5                   # right < c ?
+            addi    $t4, $t4, 4                     # pointer one column right (also fills the branch slot)
+            beq     $t3, $zero, goRight
+            add     $s5, $t2, $zero                 # c = right
+            andi    $t0, $t5, 0xFFFF                # top
+            addi    $s4, $t0, 1                     # r = top + 1
+            srl     $t1, $t5, 16                    # bottom
+            slt     $t3, $t1, $s4                   # bottom < r ?
+            bne     $t3, $zero, doneDown            #   yes -> down leg is empty
+            sll     $t4, $s4, 8                     # pointer = &frame[r][c] = r*256 + c*4 + frame
+            sll     $t0, $s5, 2
+            add     $t4, $t4, $t0
+            add     $t4, $t4, $a1
+goDown:     lw      $t0, 0($t4)                     # f[0][0]  (row 0 of the 4x4 block at $t4)
+            lw      $t1, 4($t4)
+            lw      $t2, 8($t4)
+            lw      $t3, 12($t4)
+            absdiff $t0, $t0, $a0                   # |f[0][0] - w[0][0]|
+            absdiff $t1, $t1, $a3
+            absdiff $t2, $t2, $t8
+            absdiff $t3, $t3, $t9
+            add     $t0, $t0, $t1
+            add     $t2, $t2, $t3
+            add     $s1, $t0, $t2                   # running SAD after row 0 (kept in $s1, no stack spill)
+            slt     $t1, $t7, $s1                   # best < running sum ?  (sum <= best keeps going)
+            lw      $t0, 256($t4)                   # next row load fills the slot so bne does not stall
+            bne     $t1, $zero, nbD                 # early exit: strictly worse
+            lw      $t1, 260($t4)
+            lw      $t2, 264($t4)
+            lw      $t3, 268($t4)
+            absdiff $t0, $t0, $s0                   # |f[1][0] - w[1][0]|
+            absdiff $t1, $t1, $s2
+            absdiff $t2, $t2, $s3
+            absdiff $t3, $t3, $s7
+            add     $t0, $t0, $t1
+            add     $t2, $t2, $t3
+            add     $t0, $t0, $t2
+            add     $s1, $s1, $t0                   # running SAD after row 1
+            slt     $t1, $t7, $s1                   # best < running sum ?  (sum <= best keeps going)
+            lw      $t0, 512($t4)                   # next row load fills the slot so bne does not stall
+            bne     $t1, $zero, nbD                 # early exit: strictly worse
+            lw      $t1, 516($t4)
+            lw      $t2, 520($t4)
+            lw      $t3, 524($t4)
+            absdiff $t0, $t0, $t6                   # |f[2][0] - w[2][0]|
+            absdiff $t1, $t1, $gp
+            absdiff $t2, $t2, $fp
+            absdiff $t3, $t3, $a2
+            add     $t0, $t0, $t1
+            add     $t2, $t2, $t3
+            add     $t0, $t0, $t2
+            add     $s1, $s1, $t0                   # running SAD after row 2
+            slt     $t1, $t7, $s1                   # best < running sum ?  (sum <= best keeps going)
+            lw      $t0, 768($t4)                   # next row load fills the slot so bne does not stall
+            bne     $t1, $zero, nbD                 # early exit: strictly worse
+            lw      $t1, 772($t4)
+            lw      $t2, 776($t4)
+            lw      $t3, 780($t4)
+            absdiff $t0, $t0, $at                   # |f[3][0] - w[3][0]|
+            absdiff $t1, $t1, $k0
+            absdiff $t2, $t2, $k1
+            absdiff $t3, $t3, $ra
+            add     $t0, $t0, $t1
+            add     $t2, $t2, $t3
+            add     $t0, $t0, $t2
+            add     $s1, $s1, $t0                   # running SAD after row 3
+            slt     $t1, $t7, $s1                   # best < running sum ?  (sum <= best keeps going)
+            bne     $t1, $zero, nbD                 # early exit: strictly worse
+            add     $t7, $s1, $zero                 # best SAD = sum
+            add     $v0, $s4, $zero                 # best row = r
+            add     $v1, $s5, $zero                 # best col = c
+nbD:        addi    $s4, $s4, 1                     # r++
+            srl     $t1, $t5, 16                    # bottom
+            slt     $t3, $t1, $s4                   # bottom < r ?
+            addi    $t4, $t4, 256                   # pointer one row down
+            beq     $t3, $zero, goDown
+doneDown:   andi    $t0, $t5, 0xFFFF                # top
+            srl     $t1, $t5, 16                    # bottom
+            slt     $t3, $t0, $t1                   # top < bottom ?
+            beq     $t3, $zero, doneLeft            #   no -> layer is one row tall
+            add     $s4, $t1, $zero                 # r = bottom
+            srl     $t2, $s6, 16                    # right
+            addi    $s5, $t2, -1                    # c = right - 1
+            andi    $t2, $s6, 0xFFFF                # left
+            slt     $t3, $s5, $t2                   # c < left ?
+            bne     $t3, $zero, doneLeft            #   yes -> left leg is empty
+            sll     $t4, $s4, 8                     # pointer = &frame[r][c] = r*256 + c*4 + frame
+            sll     $t0, $s5, 2
+            add     $t4, $t4, $t0
+            add     $t4, $t4, $a1
+goLeft:     lw      $t0, 0($t4)                     # f[0][0]  (row 0 of the 4x4 block at $t4)
+            lw      $t1, 4($t4)
+            lw      $t2, 8($t4)
+            lw      $t3, 12($t4)
+            absdiff $t0, $t0, $a0                   # |f[0][0] - w[0][0]|
+            absdiff $t1, $t1, $a3
+            absdiff $t2, $t2, $t8
+            absdiff $t3, $t3, $t9
+            add     $t0, $t0, $t1
+            add     $t2, $t2, $t3
+            add     $s1, $t0, $t2                   # running SAD after row 0 (kept in $s1, no stack spill)
+            slt     $t1, $t7, $s1                   # best < running sum ?  (sum <= best keeps going)
+            lw      $t0, 256($t4)                   # next row load fills the slot so bne does not stall
+            bne     $t1, $zero, nbL                 # early exit: strictly worse
+            lw      $t1, 260($t4)
+            lw      $t2, 264($t4)
+            lw      $t3, 268($t4)
+            absdiff $t0, $t0, $s0                   # |f[1][0] - w[1][0]|
+            absdiff $t1, $t1, $s2
+            absdiff $t2, $t2, $s3
+            absdiff $t3, $t3, $s7
+            add     $t0, $t0, $t1
+            add     $t2, $t2, $t3
+            add     $t0, $t0, $t2
+            add     $s1, $s1, $t0                   # running SAD after row 1
+            slt     $t1, $t7, $s1                   # best < running sum ?  (sum <= best keeps going)
+            lw      $t0, 512($t4)                   # next row load fills the slot so bne does not stall
+            bne     $t1, $zero, nbL                 # early exit: strictly worse
+            lw      $t1, 516($t4)
+            lw      $t2, 520($t4)
+            lw      $t3, 524($t4)
+            absdiff $t0, $t0, $t6                   # |f[2][0] - w[2][0]|
+            absdiff $t1, $t1, $gp
+            absdiff $t2, $t2, $fp
+            absdiff $t3, $t3, $a2
+            add     $t0, $t0, $t1
+            add     $t2, $t2, $t3
+            add     $t0, $t0, $t2
+            add     $s1, $s1, $t0                   # running SAD after row 2
+            slt     $t1, $t7, $s1                   # best < running sum ?  (sum <= best keeps going)
+            lw      $t0, 768($t4)                   # next row load fills the slot so bne does not stall
+            bne     $t1, $zero, nbL                 # early exit: strictly worse
+            lw      $t1, 772($t4)
+            lw      $t2, 776($t4)
+            lw      $t3, 780($t4)
+            absdiff $t0, $t0, $at                   # |f[3][0] - w[3][0]|
+            absdiff $t1, $t1, $k0
+            absdiff $t2, $t2, $k1
+            absdiff $t3, $t3, $ra
+            add     $t0, $t0, $t1
+            add     $t2, $t2, $t3
+            add     $t0, $t0, $t2
+            add     $s1, $s1, $t0                   # running SAD after row 3
+            slt     $t1, $t7, $s1                   # best < running sum ?  (sum <= best keeps going)
+            bne     $t1, $zero, nbL                 # early exit: strictly worse
+            add     $t7, $s1, $zero                 # best SAD = sum
+            add     $v0, $s4, $zero                 # best row = r
+            add     $v1, $s5, $zero                 # best col = c
+nbL:        addi    $s5, $s5, -1                    # c--
+            andi    $t2, $s6, 0xFFFF                # left
+            slt     $t3, $s5, $t2                   # c < left ?
+            addi    $t4, $t4, -4                    # pointer one column left
+            beq     $t3, $zero, goLeft
+doneLeft:   andi    $t2, $s6, 0xFFFF                # left
+            srl     $t3, $s6, 16                    # right
+            slt     $t3, $t2, $t3                   # left < right ?
+            beq     $t3, $zero, shrink              #   no -> layer is one col wide
+            add     $s5, $t2, $zero                 # c = left
+            srl     $t1, $t5, 16                    # bottom
+            addi    $s4, $t1, -1                    # r = bottom - 1
+            andi    $t0, $t5, 0xFFFF                # top
+            slt     $t3, $t0, $s4                   # top < r ?
+            beq     $t3, $zero, shrink              #   no -> up leg is empty
+            sll     $t4, $s4, 8                     # pointer = &frame[r][c] = r*256 + c*4 + frame
+            sll     $t0, $s5, 2
+            add     $t4, $t4, $t0
+            add     $t4, $t4, $a1
+goUp:       lw      $t0, 0($t4)                     # f[0][0]  (row 0 of the 4x4 block at $t4)
+            lw      $t1, 4($t4)
+            lw      $t2, 8($t4)
+            lw      $t3, 12($t4)
+            absdiff $t0, $t0, $a0                   # |f[0][0] - w[0][0]|
+            absdiff $t1, $t1, $a3
+            absdiff $t2, $t2, $t8
+            absdiff $t3, $t3, $t9
+            add     $t0, $t0, $t1
+            add     $t2, $t2, $t3
+            add     $s1, $t0, $t2                   # running SAD after row 0 (kept in $s1, no stack spill)
+            slt     $t1, $t7, $s1                   # best < running sum ?  (sum <= best keeps going)
+            lw      $t0, 256($t4)                   # next row load fills the slot so bne does not stall
+            bne     $t1, $zero, nbU                 # early exit: strictly worse
+            lw      $t1, 260($t4)
+            lw      $t2, 264($t4)
+            lw      $t3, 268($t4)
+            absdiff $t0, $t0, $s0                   # |f[1][0] - w[1][0]|
+            absdiff $t1, $t1, $s2
+            absdiff $t2, $t2, $s3
+            absdiff $t3, $t3, $s7
+            add     $t0, $t0, $t1
+            add     $t2, $t2, $t3
+            add     $t0, $t0, $t2
+            add     $s1, $s1, $t0                   # running SAD after row 1
+            slt     $t1, $t7, $s1                   # best < running sum ?  (sum <= best keeps going)
+            lw      $t0, 512($t4)                   # next row load fills the slot so bne does not stall
+            bne     $t1, $zero, nbU                 # early exit: strictly worse
+            lw      $t1, 516($t4)
+            lw      $t2, 520($t4)
+            lw      $t3, 524($t4)
+            absdiff $t0, $t0, $t6                   # |f[2][0] - w[2][0]|
+            absdiff $t1, $t1, $gp
+            absdiff $t2, $t2, $fp
+            absdiff $t3, $t3, $a2
+            add     $t0, $t0, $t1
+            add     $t2, $t2, $t3
+            add     $t0, $t0, $t2
+            add     $s1, $s1, $t0                   # running SAD after row 2
+            slt     $t1, $t7, $s1                   # best < running sum ?  (sum <= best keeps going)
+            lw      $t0, 768($t4)                   # next row load fills the slot so bne does not stall
+            bne     $t1, $zero, nbU                 # early exit: strictly worse
+            lw      $t1, 772($t4)
+            lw      $t2, 776($t4)
+            lw      $t3, 780($t4)
+            absdiff $t0, $t0, $at                   # |f[3][0] - w[3][0]|
+            absdiff $t1, $t1, $k0
+            absdiff $t2, $t2, $k1
+            absdiff $t3, $t3, $ra
+            add     $t0, $t0, $t1
+            add     $t2, $t2, $t3
+            add     $t0, $t0, $t2
+            add     $s1, $s1, $t0                   # running SAD after row 3
+            slt     $t1, $t7, $s1                   # best < running sum ?  (sum <= best keeps going)
+            bne     $t1, $zero, nbU                 # early exit: strictly worse
+            add     $t7, $s1, $zero                 # best SAD = sum
+            add     $v0, $s4, $zero                 # best row = r
+            add     $v1, $s5, $zero                 # best col = c
+nbU:        addi    $s4, $s4, -1                    # r--
+            andi    $t0, $t5, 0xFFFF                # top
+            slt     $t3, $t0, $s4                   # top < r ?
+            addi    $t4, $t4, -256                  # pointer one row up
+            bne     $t3, $zero, goUp
+shrink:     addi    $t5, $t5, 1                     # top++
+            addi    $t0, $zero, -1
+            sll     $t0, $t0, 16                    # $t0 = 0xFFFF0000
+            add     $t5, $t5, $t0                   # bottom--
+            addi    $s6, $s6, 1                     # left++
+            add     $s6, $s6, $t0                   # right--
             j       layer
-
-doneAll:    lw      $ra, 16($sp)            # restore main's return address
-            addi    $sp, $sp, 20            # restore $sp back to 32760 (main restores to 32764)
+doneAll:    lw      $ra, 0($sp)                     # restore main's return address
+            addi    $sp, $sp, 4
             jr      $ra
-
-#####################################################################
-### checkPos (Unrolled 4x4, Load-Scheduled, Row-Stride, Early Exit)
-#####################################################################
-# Computes SAD at (r, c) = ($s4, $s5).
-# Uses $t4 as the frame row pointer (starts at &frame[r][c], advances by +$s1 per row).
-# Uses $t0-$t3 for scheduled loads & pixel differences; accumulates running sum into a temp
-# Wait: we need 5 temps ($t0-$t3 for 4 loads + 1 for running sum + 1 for frame ptr = 6 regs).
-# Notice $ra is NOT overwritten inside checkPos, and $sp+0..12 is unused until Row 3, OR we
-# compute sum across $t0-$t3 cleanly after loading all 4 pixels!
-# Even better: load all 4 pixels into $t0, $t1, $t2, $t3, compute |diff| in-place in $t0..$t3,
-# and sum them into $t0! That requires ZERO extra registers!
-checkPos:   sll     $t4, $s4, 8             # r * row_stride: 64 cols*4 = 256 = 2^8 (competition frame)
-            sll     $t0, $s5, 2             # c * 4 (bytes)
-            add     $t4, $t4, $t0           # byte offset of (r, c)
-            add     $t4, $t4, $a1           # $t4 = &frame[r][c]
-
-            # ---------------- ROW 0 ----------------
-            lw      $t0, 0($t4)             # f[0][0]
-            lw      $t1, 4($t4)             # f[0][1]
-            lw      $t2, 8($t4)             # f[0][2]
-            lw      $t3, 12($t4)            # f[0][3]
-
-            absdiff $t0, $t0, $a0           # |f[0][0] - w[0][0]|
-            absdiff $t1, $t1, $a3           # |f[0][1] - w[0][1]|
-            absdiff $t2, $t2, $t8           # |f[0][2] - w[0][2]|
-            absdiff $t3, $t3, $t9           # |f[0][3] - w[0][3]|
-
-            add     $t0, $t0, $t1           # row0_sum = d0 + d1
-            add     $t2, $t2, $t3           # d2 + d3
-            add     $t0, $t0, $t2           # $t0 = running sum after Row 0
-
-            # Early Exit Check 1: if sum > best ($t7), abort immediately
-            slt     $t1, $t7, $t0           # best < running sum ?
-            bne     $t1, $zero, notBetter
-
-            # ---------------- ROW 1 ----------------
-            add     $t4, $t4, $s1           # advance frame pointer by +row_stride
-            sw      $t0, -4($sp)            # save running sum across 4-register load burst
-            lw      $t0, 0($t4)             # f[1][0]
-            lw      $t1, 4($t4)             # f[1][1]
-            lw      $t2, 8($t4)             # f[1][2]
-            lw      $t3, 12($t4)            # f[1][3]
-
-            absdiff $t0, $t0, $s0           # |f[1][0] - w[1][0]|
-            absdiff $t1, $t1, $s2           # |f[1][1] - w[1][1]|
-            absdiff $t2, $t2, $s3           # |f[1][2] - w[1][2]|
-            absdiff $t3, $t3, $s7           # |f[1][3] - w[1][3]|
-
-            add     $t0, $t0, $t1
-            add     $t2, $t2, $t3
-            lw      $t1, -4($sp)            # reload previous running sum
-            add     $t0, $t0, $t2
-            add     $t0, $t0, $t1           # $t0 = running sum after Row 1
-
-            # Early Exit Check 2
-            slt     $t1, $t7, $t0
-            bne     $t1, $zero, notBetter
-
-            # ---------------- ROW 2 ----------------
-            add     $t4, $t4, $s1           # advance frame pointer by +row_stride
-            sw      $t0, -4($sp)            # save running sum
-            lw      $t0, 0($t4)             # f[2][0]
-            lw      $t1, 4($t4)             # f[2][1]
-            lw      $t2, 8($t4)             # f[2][2]
-            lw      $t3, 12($t4)            # f[2][3]
-
-            absdiff $t0, $t0, $t6           # |f[2][0] - w[2][0]|
-            absdiff $t1, $t1, $gp           # |f[2][1] - w[2][1]|
-            absdiff $t2, $t2, $fp           # |f[2][2] - w[2][2]|
-            absdiff $t3, $t3, $a2           # |f[2][3] - w[2][3]|
-
-            add     $t0, $t0, $t1
-            add     $t2, $t2, $t3
-            lw      $t1, -4($sp)            # reload previous running sum
-            add     $t0, $t0, $t2
-            add     $t0, $t0, $t1           # $t0 = running sum after Row 2
-
-            # Early Exit Check 3
-            slt     $t1, $t7, $t0
-            bne     $t1, $zero, notBetter
-
-            # ---------------- ROW 3 ----------------
-            add     $t4, $t4, $s1           # advance frame pointer by +row_stride
-            sw      $t0, -4($sp)            # save running sum
-            lw      $t0, 0($t4)             # f[3][0]
-            lw      $t1, 4($t4)             # f[3][1]
-            lw      $t2, 8($t4)             # f[3][2]
-            lw      $t3, 12($t4)            # f[3][3]
-
-            lw      $t4, 0($sp)             # w[3][0]
-            absdiff $t0, $t0, $t4
-            lw      $t4, 4($sp)             # w[3][1]
-            absdiff $t1, $t1, $t4
-            lw      $t4, 8($sp)             # w[3][2]
-            absdiff $t2, $t2, $t4
-            lw      $t4, 12($sp)            # w[3][3]
-            absdiff $t3, $t3, $t4
-
-            add     $t0, $t0, $t1
-            add     $t2, $t2, $t3
-            lw      $t1, -4($sp)            # reload previous running sum
-            add     $t0, $t0, $t2
-            add     $t0, $t0, $t1           # $t0 = final 16-pixel SAD
-
-            # Final check: sum <= best ($t7) ? (i.e., abort if best < sum)
-            slt     $t1, $t7, $t0
-            bne     $t1, $zero, notBetter
-            add     $t7, $t0, $zero         # best SAD = sum
-            add     $v0, $s4, $zero         # best row = r
-            add     $v1, $s5, $zero         # best col = c
-
-notBetter:  jr      $ra
